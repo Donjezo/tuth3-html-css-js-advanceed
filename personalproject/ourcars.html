@@ -3,59 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Explore premium vehicles available at RIODEPREM AUTO.">
+    <title>Our Cars | RIODEPREM AUTO</title>
     <link rel="stylesheet" href="css/ourcars.css">
 </head>
 <body>
-   
-     <header>
-
-
-        <h2>RIODEPREM <span>AUTO</span></h2>
-
-        <nav>
+    <header class="site-header">
+        <a class="brand" href="index.html">RIODEPREM <span>AUTO</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
             <a href="index.html">Home</a>
-            <a href="ourcars">Our Cars</a>
+            <a class="active" href="ourcars.html">Our Cars</a>
             <a href="aboutus.html">About Us</a>
             <a href="contact.html">Contact</a>
         </nav>
-
+        <a class="header-cta" href="contact.html">Book a Viewing</a>
     </header>
 
- 
-    <section class="cars" id="cars">
+    <main>
+        <section class="cars-hero">
+            <div>
+                <p class="eyebrow">Exclusive collection</p>
+                <h1>Find your next<br><em>extraordinary</em> drive.</h1>
+            </div>
+        </section>
 
-        <h2>Our Cars</h2>
-
-        <div class="car-container">
-
-            <div class="car">
-                <h3>BMW M4 2024</h3>
-                <p>Luxury • Sport • Performance</p>
-                <span>$75,000</span>
-                <button>View Details</button>
+        <section class="inventory">
+            <div class="inventory-heading">
+                <div>
+                    <p class="eyebrow dark">Available now</p>
+                    <h2>Our vehicles</h2>
+                </div>
+                <p>3 vehicles</p>
             </div>
 
-            <div class="car">
-                <h3>Mercedes-Benz S-Class 2027</h3>
-                <p>Luxury • Comfort • Style</p>
-                <span>$136,000</span>
-                <button>View Details</button>
+            <div class="car-container">
+                <article class="car-card">
+                    <div class="car-image bmw"><span class="tag">Performance</span></div>
+                    <div class="car-body">
+                        <p class="category">2024 • Coupe</p>
+                        <h3>BMW M4</h3>
+                        <div class="specs"><span>510 hp</span><span>Automatic</span><span>Petrol</span></div>
+                        <div class="card-footer"><strong>$75,000</strong><a href="contact.html">Inquire</a></div>
+                    </div>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-image mercedes"><span class="tag">Luxury</span></div>
+                    <div class="car-body">
+                        <p class="category">2027 • Sedan</p>
+                        <h3>Mercedes-Benz S-Class</h3>
+                        <div class="specs"><span>429 hp</span><span>Automatic</span><span>Hybrid</span></div>
+                        <div class="card-footer"><strong>$136,000</strong><a href="contact.html">Inquire</a></div>
+                    </div>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-image audi"><span class="tag">Adventure</span></div>
+                    <div class="car-body">
+                        <p class="category">2027 • SUV</p>
+                        <h3>Audi Q9</h3>
+                        <div class="specs"><span>456 hp</span><span>Automatic</span><span>Petrol</span></div>
+                        <div class="card-footer"><strong>$89,000</strong><a href="contact.html">Inquire</a></div>
+                    </div>
+                </article>
             </div>
+        </section>
+    </main>
 
-            <div class="car">
-                <h3>Audi Q9 2027</h3>
-                <p>Power • Luxury • Performance</p>
-                <span>$89,000</span>
-                <button>View Details</button>
-            </div>
-
-        </div>
-    
-       
-
-    </section>
-
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="index.html">RIODEPREM <span>AUTO</span></a>
+        <p>© 2026 RIODEPREM AUTO. All rights reserved.</p>
+        <a href="contact.html">Get in touch</a>
+    </footer>
 </body>
 </html>
 

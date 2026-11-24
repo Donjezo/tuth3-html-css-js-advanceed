@@ -1,10 +1,11 @@
-body{
-    background: #f5f5f5;
-    color: #222;
-}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+:root { --navy:#0b1724; --blue:#86b4ca; --paper:#fbfaf7; --text:#172231; --muted:#687487; --line:#dde3e8; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Manrope",Arial,sans-serif; color:var(--text); background:var(--paper); }
 
 header{
-    background: #111;
+    background: #A5C4D4;
     color: white;
     padding: 22px 8%;
     display: flex;
@@ -17,7 +18,7 @@ header h2{
 }
 
 header span{
-    color: #B15E6C;
+    color: #111344;
 }
 
 nav a{
@@ -27,84 +28,49 @@ nav a{
     transition: 0.3s;
 }
 
-.cars {
-    padding: 70px 8%;
-    text-align: center;
-}
+.cars-hero { min-height:330px; padding:155px 8% 55px; color:white; background:linear-gradient(90deg,rgba(8,20,32,.88),rgba(8,20,32,.35)),url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1800&q=85") center 55%/cover no-repeat; }
+.cars-hero h1 { margin:0; font-family:"Playfair Display",Georgia,serif; font-size:58px; line-height:1.05; }
+.cars-hero h1 em { color:#afd1df; }
+.eyebrow { margin:0 0 14px; color:#b7d3df; font-size:11px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase; }
+.eyebrow.dark { color:#719daf; }
 
-.cars > h2 {
-    font-size: 35px;
-    margin-bottom: 40px;
-    color: #B15E6C;
-}
+.inventory { max-width:1180px; margin:auto; padding:80px 0 100px; }
+.inventory-heading { display:flex; align-items:end; justify-content:space-between; margin-bottom:32px; }
+.inventory-heading h2 { margin:0; color:var(--navy); font-family:"Playfair Display",Georgia,serif; font-size:42px; }
+.inventory-heading > p { color:var(--muted); font-size:13px; }
+.car-container { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.car-card { background:white; border:1px solid var(--line); overflow:hidden; transition:.25s ease; }
+.car-card:hover { transform:translateY(-5px); box-shadow:0 18px 40px rgba(20,35,49,.12); }
+.car-image { height:230px; background-size:cover; background-position:center; position:relative; }
+.car-image.bmw { background-image:url("https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85"); }
+.car-image.mercedes { background-image:url("https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85"); }
+.car-image.audi { background-image:url("https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85"); }
+.tag { position:absolute; top:16px; left:16px; padding:7px 10px; background:rgba(255,255,255,.92); color:var(--navy); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+.car-body { padding:24px; }
+.category { margin:0 0 8px; color:#719daf; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+.car-body h3 { min-height:48px; margin:0 0 14px; font-size:20px; }
+.specs { display:flex; gap:12px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--muted); font-size:11px; }
+.card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:18px; }
+.card-footer strong { color:var(--navy); font-size:18px; }
+.card-footer a { color:white; background:var(--navy); text-decoration:none; font-size:12px; font-weight:800; padding:11px 16px; border-radius:3px; }
+.card-footer a:hover { background:#1d364d; }
 
-.cars {
-    min-height: 700px;
+.site-footer { min-height:120px; padding:30px 6%; display:flex; align-items:center; justify-content:space-between; background:var(--navy); color:#aeb8c2; }
+.footer-brand,.site-footer>a:last-child { color:white; }
+.footer-brand { font-size:16px; }
+.site-footer p { font-size:12px; }
+.site-footer>a:last-child { font-size:13px; text-decoration:none; font-weight:700; }
 
-    padding: 80px 12%;
+.site-header { height:82px; padding:0 6%; display:flex; align-items:center; justify-content:space-between; background:white; border-bottom:1px solid #e6e9ec; position:absolute; z-index:10; width:100%; }
+.brand { color:var(--navy); text-decoration:none; font-size:20px; font-weight:800; letter-spacing:1.5px; }
+.brand span { color:#719daf; }
+.main-nav { display:flex; align-items:center; gap:34px; }
+.main-nav a { margin:0; color:var(--navy); text-decoration:none; font-size:14px; font-weight:700; padding:31px 0 27px; border-bottom:3px solid transparent; }
+.main-nav a:hover,.main-nav a.active { border-bottom-color:var(--blue); }
+.header-cta { color:white; background:var(--navy); text-decoration:none; font-size:13px; font-weight:800; padding:13px 18px; border-radius:3px; }
 
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, 0.75),
-            rgba(0, 0, 0, 0.75)
-        ),
-        url(https://t4.ftcdn.net/jpg/04/69/23/19/360_F_469231916_yBXAlwxLVTAvJ5JkyE2PdnjCOXUp2wwE.jpg);
-
-    background-size: cover;
-
-    background-position: center;
-
-    color: black;
-}
-
-.car-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.car {
-    background: #B15E6C;
-    width: 300px;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
-    transition: 0.3s;
-}
-
-.car:hover {
-    transform: translateY(-8px);
-}
-
-.car h3 {
-    font-size: 23px;
-    margin-bottom: 15px;
-}
-
-.car p {
-    color: #000F08;
-    margin-bottom: 20px;
-}
-
-.car span {
-    display: block;
-    color: #d4a017;
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.car button {
-    border: none;
-    background: #111;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.car button:hover {
-    background: #d4a017;
+@media(max-width:900px){ .header-cta{display:none}.inventory{margin:0 6%}.car-container{grid-template-columns:1fr 1fr} }
+@media(max-width:680px){
+.site-header{height:auto;min-height:78px;padding:18px 5%;align-items:flex-start}.brand{font-size:15px}.main-nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.main-nav a{padding:5px 0;font-size:12px}
+.cars-hero{min-height:300px;padding:130px 7% 50px}.cars-hero h1{font-size:42px}.inventory{margin:0 5%;padding:60px 0}.inventory-heading h2{font-size:34px}.car-container{grid-template-columns:1fr}.site-footer{flex-direction:column;gap:15px;text-align:center}
 }
