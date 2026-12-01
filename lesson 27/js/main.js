@@ -63,6 +63,6 @@ var kerri = new Object
 
     console.log(kerri)
 
-    console.log(kerri.name)
+    console.log(kerri.name )
 
 
