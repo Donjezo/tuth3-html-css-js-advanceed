@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Challenge</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172a, #1d3557);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: #ffffff;
+            color: #1e293b;
+            width: 90%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            border: none;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .result h2 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .number {
+            font-size: 38px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 12px 0;
+        }
+
+        .attempts {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #7c3aed;
+        }
+
+        .history {
+            margin-top: 15px;
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 13px;
+            color: #64748b;
+            overflow-wrap: anywhere;
+        }
+
+        .reset {
+            background: #475569;
+            margin-top: 12px;
+        }
+
+        .reset:hover {
+            background: #334155;
+        }
+
+        .error {
+            color: #dc2626;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎯 Number Guessing Game</h1>
+
+        <p class="description">
+            Enter a number between 1 and 100.
+            The computer will generate random numbers
+            until it finds your number!
+        </p>
+
+        <input
+            type="number"
+            id="userNumber"
+            placeholder="Enter your number..."
+            min="1"
+            max="100"
+        >
+
+        <button onclick="startGame()">
+            Start Challenge
+        </button>
+
+        <p class="error" id="error"></p>
+
+        <div class="result" id="result">
+
+            <h2>🎉 Number Found!</h2>
+
+            <p>The computer found your number:</p>
+
+            <div class="number" id="foundNumber">0</div>
+
+            <p>The loop executed:</p>
+
+            <div class="attempts" id="attempts">0 times</div>
+
+            <div class="history" id="history"></div>
+
+            <button class="reset" onclick="resetGame()">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function startGame() {
+
+            // Get the user's number
+            let userNumber = Number(
+                document.getElementById("userNumber").value
+            );
+
+            let error = document.getElementById("error");
+            let result = document.getElementById("result");
+
+            // Validate input
+            if (
+                document.getElementById("userNumber").value === "" ||
+                !Number.isInteger(userNumber) ||
+                userNumber < 1 ||
+                userNumber > 100
+            ) {
+                error.textContent =
+                    "Please enter a whole number between 1 and 100.";
+
+                result.style.display = "none";
+                return;
+            }
+
+            error.textContent = "";
+
+            // Variables
+            let randomNumber;
+            let counter = 0;
+            let history = [];
+
+            // Generate random numbers until a match
+            do {
+
+                randomNumber = Math.floor(
+                    Math.random() * 100
+                ) + 1;
+
+                counter++;
+
+                history.push(randomNumber);
+
+            } while (randomNumber !== userNumber);
+
+            // Display results
+            document.getElementById("foundNumber")
+                .textContent = randomNumber;
+
+            document.getElementById("attempts")
+                .textContent = counter + " times";
+
+            document.getElementById("history")
+                .textContent =
+                "Generated numbers: " + history.join(", ");
+
+            result.style.display = "block";
+
+        }
+
+        function resetGame() {
+
+            document.getElementById("userNumber").value = "";
+
+            document.getElementById("result").style.display = "none";
+
+            document.getElementById("error").textContent = "";
+
+        }
+
+    </script>
+
+</body>
+</html>
